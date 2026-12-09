@@ -293,7 +293,8 @@ func TestOldSharedFilesMoveIn(t *testing.T) {
 	kept := "0123456789abcdef0123456789abcdef.mp3"
 	os.MkdirAll(filepath.Join(dir, "assistant-files", "pip"), 0o700)
 	os.WriteFile(filepath.Join(dir, "assistant-files", "pip", kept), []byte("ID3 old"), 0o600)
-	at := time.Date(2026, 10, 24, 7, 0, 0, 0, time.UTC)
+	// Within the month the library keeps an item, or Open prunes it.
+	at := time.Now().UTC().Add(-time.Hour).Truncate(time.Second)
 	old := map[string]any{"assistants": map[string]any{"pip": map[string]any{
 		"look":    map[string]any{"name": "Pip", "shape": "dot", "color": "clay", "temper": "calm"},
 		"updates": []any{map[string]any{"id": "u1", "text": "Podcast", "at": at, "file": map[string]any{"name": "p.mp3", "kind": "audio", "size": 7, "kept": kept}}},
