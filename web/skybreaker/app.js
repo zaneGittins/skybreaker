@@ -1152,17 +1152,20 @@ function jobRow(p, j, editable) {
       refresh();
     } catch (e) { toast(e.message, 'error') }
   };
+  // Name and schedule, then what runs, then the actions: a phone stacks
+  // the three instead of wrapping them wherever they happen to break.
   return el('div.job', null,
     svg(ICON.clock),
-    el('b', null, j.name),
-    el('span.mono.muted', null, j.schedule),
-    el('span.muted', null, `${j.kind} · ${j.harness}${j.budget_usd && !j.ignored?.includes('budget_usd') ? ' · $' + j.budget_usd : ''}`),
-    j.ignored?.length ? el('span.job-ignored', { title: `${j.harness} has no way to apply these, so its runs go without them` }, j.ignored.join(', ') + ' ignored') : null,
-    j.problem ? el('span.job-ignored', { title: j.problem }, 'can\'t run: ' + j.problem) : null,
-    el('span.grow'),
-    el('button.btn.sm', { onclick: run }, svg(ICON.play), 'Run now'),
-    editable ? el('button.btn.ghost.sm', { type: 'button', onclick: () => jobSheet(p, j) }, 'Edit') : null,
-    editable ? el('button.btn.ghost.sm', { type: 'button', onclick: () => deleteJob(p, j) }, 'Delete') : null);
+    el('div.job-main', null,
+      el('div.job-title', null, el('b', null, j.name), el('span.mono.muted', null, j.schedule)),
+      el('div.job-meta', null,
+        el('span.muted', null, `${j.kind} · ${j.harness}${j.budget_usd && !j.ignored?.includes('budget_usd') ? ' · $' + j.budget_usd : ''}`),
+        j.ignored?.length ? el('span.job-ignored', { title: `${j.harness} has no way to apply these, so its runs go without them` }, j.ignored.join(', ') + ' ignored') : null,
+        j.problem ? el('span.job-ignored', { title: j.problem }, 'can\'t run: ' + j.problem) : null)),
+    el('div.job-acts', null,
+      el('button.btn.sm', { onclick: run }, svg(ICON.play), 'Run now'),
+      editable ? el('button.btn.ghost.sm', { type: 'button', onclick: () => jobSheet(p, j) }, 'Edit') : null,
+      editable ? el('button.btn.ghost.sm', { type: 'button', onclick: () => deleteJob(p, j) }, 'Delete') : null));
 }
 
 function runState(r) {
