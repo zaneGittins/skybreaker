@@ -429,7 +429,7 @@ details.earlier .row-list { margin-top: 4px; }
 .swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--sc); }
 
 /* Work stages and pull requests stay with their implementation chat. */
-.workflow-list { display: grid; gap: 16px; }
+.workflow-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .workflow-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .workflow-filters button { display: flex; gap: 7px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); font: 600 12px var(--font); }
 .workflow-filters button.on { background: var(--surface-3); border-color: var(--border-strong); color: var(--text); }
